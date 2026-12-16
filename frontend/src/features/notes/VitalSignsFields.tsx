@@ -39,7 +39,9 @@ export function VitalSignsFields({ number, register, errors }: VitalSignsFieldsP
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* items-end: a label that wraps (e.g. "Respiratory rate" in a narrow
+            column) grows upwards, so the inputs in a row stay level. */}
+        <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Two inputs, one measurement: a fieldset gives them a shared name. */}
           <fieldset className="sm:col-span-2 flex flex-col gap-1">
             <legend className="mb-1 text-sm font-medium text-ink">Blood pressure</legend>
