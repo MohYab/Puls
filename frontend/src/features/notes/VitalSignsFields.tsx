@@ -39,9 +39,15 @@ export function VitalSignsFields({ number, register, errors }: VitalSignsFieldsP
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Two inputs, one measurement: a fieldset gives them a shared name. */}
-          <fieldset className="sm:col-span-2 flex flex-col gap-1">
+        {/* Each field spans three shared rows: label, input, error. A label that
+            wraps (e.g. "Respiratory rate" in a narrow column) grows upwards, and an
+            error message only adds space below, so the inputs in a row stay level.
+            Row spacing is pb-4 on each field; -mb-4 removes it after the last row. */}
+        <div className="-mb-4 grid grid-cols-1 gap-x-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Two inputs, one measurement: a fieldset gives them a shared name.
+              A legend cannot take part in a subgrid, so the fieldset keeps its own
+              layout; its one-line legend matches the height of a one-line label. */}
+          <fieldset className="row-span-3 flex flex-col gap-1 pb-4 sm:col-span-2">
             <legend className="mb-1 text-sm font-medium text-ink">Blood pressure</legend>
             <div className="flex items-center gap-2">
               <UnitInput
@@ -74,8 +80,11 @@ export function VitalSignsFields({ number, register, errors }: VitalSignsFieldsP
             const { unit, step } = VITAL_LIMITS[key];
             const error = vitalErrors?.[key]?.message;
             return (
-              <div key={key} className="flex flex-col gap-1">
-                <label htmlFor={`${id}-${key}`} className="text-sm font-medium text-ink">
+              <div key={key} className="row-span-3 grid grid-rows-subgrid pb-4">
+                <label
+                  htmlFor={`${id}-${key}`}
+                  className="self-end pb-1 text-sm font-medium text-ink"
+                >
                   {label}
                   {/* The unit is shown inside the field; screen readers get it here. */}
                   <span className="sr-only">, {unit}</span>
@@ -89,7 +98,7 @@ export function VitalSignsFields({ number, register, errors }: VitalSignsFieldsP
                   errorId={`${id}-${key}-error`}
                 />
                 {error && (
-                  <p id={`${id}-${key}-error`} className="text-xs font-medium text-danger">
+                  <p id={`${id}-${key}-error`} className="pt-1 text-xs font-medium text-danger">
                     {error}
                   </p>
                 )}
