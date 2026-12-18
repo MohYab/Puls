@@ -8,7 +8,10 @@ import { documentationAction } from "./patientData";
 import { usePatientAppointments } from "./usePatients";
 import { StatusMenu } from "../appointments/StatusMenu";
 
-const cell = "px-4 py-3 md:px-5";
+// From 640 px the table must fit the card (it sits next to the notes column): tighter gaps
+// between columns, and the text cells may wrap. Below that it keeps one line a cell and scrolls.
+const cell = "px-4 py-3 sm:px-2.5 sm:first:ps-4 sm:last:pe-4 md:first:ps-5 md:last:pe-5";
+const wrapFromSm = "whitespace-nowrap sm:whitespace-normal";
 
 interface AppointmentHistoryProps {
   patientId: string;
@@ -74,13 +77,14 @@ export function AppointmentHistory({ patientId, patientName }: AppointmentHistor
                 const date = formatDate(appointment.startTime);
                 return (
                   <tr key={appointment.id} className="hover:bg-subtle">
-                    <td className={`${cell} whitespace-nowrap tabular-nums`}>
-                      <span className="font-semibold text-ink">{date}</span>{" "}
+                    <td className={`${cell} ${wrapFromSm} tabular-nums`}>
+                      {/* The time drops below the date when the column is narrow. */}
+                      <span className="whitespace-nowrap font-semibold text-ink">{date}</span>{" "}
                       <span className="text-muted">{formatTime(appointment.startTime)}</span>
                     </td>
-                    <td className={`${cell} whitespace-nowrap`}>{appointment.doctor.user.name}</td>
+                    <td className={`${cell} ${wrapFromSm}`}>{appointment.doctor.user.name}</td>
                     <td className={cell}>{appointment.appointmentType.name}</td>
-                    <td className={cell}>
+                    <td className={`${cell} whitespace-nowrap`}>
                       {/* The same menu and rules as the dashboard and the calendar. */}
                       <StatusMenu
                         appointment={{ ...appointment, patient: patientName }}
