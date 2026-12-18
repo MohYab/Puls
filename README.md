@@ -200,6 +200,17 @@ checklists for the cases that are not automated.
 - [Manual testing](docs/manual-testing.md)
 - [Project log](docs/project-log.md)
 
+## Screenshots
+**dashboard-doctor**
+<img width="2560" height="1600" alt="01-dashboard-doctor" src="https://github.com/user-attachments/assets/11ec5932-059b-4b86-82ad-2e73329fc7b0" />
+
+**patient-page**
+<img width="2560" height="1600" alt="03-patient-page" src="https://github.com/user-attachments/assets/eaec9eb8-3be8-4d5b-b127-0e2ff006154a" />
+
+**calendar-admin-week**
+<img width="2560" height="1600" alt="05-calendar-admin-week" src="https://github.com/user-attachments/assets/351fc130-5f66-4c2c-9ba2-13d906d57034" />
+
+
 ## Author
 
-YabTec
+Mohammed Yabrag
