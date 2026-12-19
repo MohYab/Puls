@@ -1,7 +1,7 @@
 # Project log – Puls
 
 Format for each entry: what I did, why, problems and solutions, technical
-decisions, what I learned, feedback, scope changes.
+decisions, what I learned, scope changes.
 
 ---
 
@@ -107,9 +107,8 @@ and P2 (should have), and a clear list of what is out of scope.
 
 **What I did**
 
-- Wrote docs/supervisor-meeting-1.md with an agenda and 11 questions about
-  scope, requirements and practical matters.
-- Booked the meeting:
+- Prepared an agenda and 11 questions about scope, requirements and practical
+  matters.
 
 **Why**
 
@@ -119,26 +118,21 @@ and P2 (should have), and a clear list of what is out of scope.
 
 ### Problems and solutions
 
-- (none so far – add anything that came up, for example Git/GitHub setup issues)
+- No problems this week; the work was planning and documentation.
 
 ### What I learned
 
-- (why acceptance criteria help, how to separate
-  MVP from future features, difference between authentication and authorization)
-
-### Feedback from supervisor
-
--
+- Acceptance criteria make it clear when a story is done, and I can reuse them
+  as test cases.
+- Deciding early what is outside the MVP protects the scope.
+- Authentication (who you are) and authorization (what you may see) are
+  separate questions.
 
 ### Scope changes
 
 - No changes to the MVP scope yet.
 - Open questions that may change scope after the supervisor meeting:
   one note per visit, bookings in the past, admin access to notes.
-
-### What I would do differently
-
--
 
 ### Next week (week 2)
 
@@ -177,16 +171,12 @@ that starts in week 3 with the project setup.
   designing the screens themselves, and to make sure no step was missing
   between booking and documentation.
 
-**What I learned / noticed**
-
--
-
 ### Entry 2: Wireframes
 
 **What I did**
 
 - Sketched low-fidelity wireframes for Login, Dashboard, Calendar,
-  Appointment form and Documentation using Excalidraw/Figma (fill in which).
+  Appointment form and Documentation using Excalidraw.
 - Added them to docs/wireframes/ with a README linking all five.
 
 **Why**
@@ -265,26 +255,9 @@ that starts in week 3 with the project setup.
 - To have one place that explains _why_ the system is built the way it is,
   which will become the base for the report's Technical Choices chapter.
 
-### Problems and solutions
-
--
-
-### What I learned
-
--
-
-### Feedback from supervisor
-
--
-
 ### Scope changes
 
 - No changes to the MVP scope.
--
-
-### What I would do differently
-
--
 
 ### Next week (week 3)
 
@@ -466,10 +439,6 @@ TO puls_user`. See docs/decisions.md #11.
   sync. These were removed and ignored in `.gitignore` — they are not
   needed in the repository.
 
-### Feedback from supervisor
-
--
-
 ### Scope changes
 
 - No changes to the MVP scope.
@@ -591,17 +560,9 @@ after logging in, fully wired to the backend.
   a good real confirmation that the time-based filtering logic works
   correctly, not just that the UI renders.
 
-### Feedback from supervisor
-
--
-
 ### Scope changes
 
 - No changes to the MVP scope.
-
-### What I would do differently
-
--
 
 ## Week 8 – Calendar and the appointment booking flow
 
@@ -694,18 +655,10 @@ already known to behave correctly.
   first visit. Not a code bug, but a reminder to always get a fresh token
   after resetting the database during development.
 
-### Feedback from supervisor
-
--
-
 ### Scope changes
 
 - No changes to the MVP scope. US-05, US-06 and US-07 (create, edit,
   cancel an appointment) are now fully implemented and manually verified.
-
-### What I would do differently
-
--
 
 ### Next (week 9)
 
@@ -873,10 +826,6 @@ and automated tests remain for weeks 11–13.
   `authorize` but kept the old ones, so the first matching route silently
   won and the new one never ran. No error is shown, so it was found by
   comparing the 403 message in testing.
-
-### Feedback from supervisor
-
--
 
 ### Scope changes
 
@@ -1075,10 +1024,6 @@ sidebar component, which the admin pages in week 12 needed anyway.
 | Form below all previous notes on mobile                                | DOM order followed the desktop columns                                           | DOM order = mobile order, `lg:row-span-2` on desktop                                  |
 | Select popup shifted left                                              | Chromium device emulation                                                        | None needed; checked in Firefox (real device week 13)                                 |
 
-### Feedback from supervisor
-
--
-
 ### Scope changes
 
 - Delivered as planned: templates, shared components, confirmation dialog,
@@ -1199,8 +1144,6 @@ covered by automated tests (33 tests in four suites).
 | Seed failed with P2025                                     | Sharing scenario ran outside `main()`, before notes existed | `seedNoteShares()` awaited inside `main()`, lookups through relations |
 | `npx prisma` offered to install Prisma 8                   | Command run from the repo root, not `backend/`              | Run Prisma commands in `backend/`                                     |
 
-### Feedback from supervisor
-
 ### Scope changes
 
 - Note sharing between doctors (SHOULD) was built, since the checkpoint showed
@@ -1217,13 +1160,13 @@ covered by automated tests (33 tests in four suites).
   data, instead of "add it at the end".
 - Type Prisma `where` objects from the start instead of `Record<string, unknown>`.
 
-## Week 12 (continued) – Quality, security, tests and redesigen
+## Week 12 (continued) – Quality, security, tests and redesign
 
 ### Summary
 
 With the planned features done about three weeks early, this period was spent
 on quality instead of new features, following a written plan
-(`docs/plan-v43-v46.md`). Finished work was merged to `main` through a pull
+(`docs/archive/plan-v43-v46.md`). Finished work was merged to `main` through a pull
 request, screenshots of the current design were saved before a planned
 redesign, and setup instructions for a new computer were written.
 
@@ -1254,7 +1197,7 @@ merged to `main` through a pull request.
 
 **What I did**
 
-- Wrote `docs/plan-v43-v46.md` with phases and a status column, and merged the
+- Wrote `docs/archive/plan-v43-v46.md` with phases and a status column, and merged the
   work from weeks 8–12 to `main` through a pull request.
 - Took screenshots of every page before the redesign.
 - Wrote `docs/setup.md` (setup on a new computer and troubleshooting),
@@ -1547,8 +1490,6 @@ NoteContent` suddenly included `vitals`, and TypeScript stopped code that
 | The field's error was not in the select's accessible description | Headless UI sets `aria-describedby` from its own components and overwrote ours               | Set the attribute on the element with a ref after each render, a test checks the description |
 | "undefined is not a function" in the booking form                | The new file was not saved, so the named import was `undefined`; Vitest does not check types | Saved the file; run `tsc -b` when an error looks strange; auto-save on focus change          |
 
-### Feedback from supervisor
-
 ### Scope changes
 
 - A written plan for v.43–v.46 replaced the remaining roadmap weeks, since the
@@ -1656,7 +1597,7 @@ history, and handling secrets became part of the setup guide.
   owns the key. Returning early before `preventDefault` hands the key back to
   the browser.
 
-  ### Entry 3: Deployment and a public demo
+### Entry 3: Deployment and a public demo
 
 **What I did**
 
@@ -1702,8 +1643,6 @@ history, and handling secrets became part of the setup guide.
 | `isDemoMode is not a function` in a test                                                  | The new file was not saved                                                            | Saved it; run `tsc -b` when an error looks strange                                    |
 | `useAuth must be used within an AuthProvider`                                             | The page test rendered `ProfileForm`, which needs the auth context                    | Replaced `ProfileForm` with a stand-in in that test                                   |
 
-### Feedback from supervisor
-
 ### Scope changes
 
 - Added: a patient quick search on the dashboard (plan #46, COULD) and search
@@ -1720,3 +1659,205 @@ history, and handling secrets became part of the setup guide.
 
 - Screenshots (#36), usability test (#35b), documentation (#35) and the MVP
   freeze after v.46.
+
+## Week 14 – Final fixes, screenshots and MVP freeze
+
+**Period:** 9–15 November 2026 (calendar week 46)
+
+### Summary
+
+The last development week. Vulnerable packages were updated, layout problems on
+phones and tablets were fixed, and smaller bugs on the dashboard, in the
+calendar and in the appointment dialog were corrected. Screenshots of the
+redesigned app were saved, and the usability test was planned and opened. The
+MVP was frozen after this week: no new features, only fixes, tests and
+documentation.
+
+### Entry 1: Security updates and mobile layout
+
+**What I did**
+
+- Fixed vulnerabilities in production dependencies with `npm audit fix`,
+  without `--force`, so only compatible updates were installed (plan #43).
+- Fixed pages that were wider than the phone screen, a mobile menu that hid
+  Log out behind the browser toolbar, and the admin and patient lists on a
+  phone (plan #44).
+- Used the mobile menu up to 1024 px instead of 768 px, so tablets in portrait
+  get the full width.
+
+**What I learned**
+
+- Text that is only for screen readers can still affect the layout: it is
+  absolutely positioned and needs a positioned ancestor to stay inside a
+  scrolling table.
+
+### Entry 2: Status menu, calendar and dashboard
+
+**What I did**
+
+- Made the status menu visible inside the appointment dialog, and added it to
+  the appointment history on the patient page.
+- Removed a duplicate separator in the calendar's appointment blocks.
+- Limited "To document" on the dashboard to the five oldest visits, with a
+  show-more toggle.
+
+**What I learned**
+
+- A menu rendered in a portal does not inherit the dialog's layer; it needs
+  its own matching `z-index`.
+
+### Entry 3: Screenshots and usability test plan
+
+**What I did**
+
+- Saved screenshots of the redesigned app on desktop and mobile in
+  `docs/screenshots/after/`.
+- Wrote the plan in `docs/usability-test.md`: five tasks, an ease rating per
+  task and the System Usability Scale (SUS).
+- Added a separate seed script with 30 completed visits without a note, so
+  participants do not run out of visits to document.
+- Opened the web form on 11 November, run against the public demo.
+
+**What I learned**
+
+- A shared demo has to be prepared for a test: tasks must not collide, and an
+  answer that will be checked must not change during the test.
+
+### Problems and solutions
+
+| Problem                                       | Cause                                                                      | Solution                                 |
+| --------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------- |
+| Pages were 519 px wide on a 393 px screen     | Screen-reader text in table headers escaped the scrolling table boxes      | A positioned ancestor on the table boxes |
+| Log out was hidden behind the browser toolbar | The mobile menu did not use the visible height                             | `h-dvh`                                  |
+| Badges on two admin pages looked wrong        | `Badge` was imported from the icon library instead of the app's components | Import the app's own `Badge`             |
+| The status menu was not visible in the dialog | The menu (`z-30`) was rendered behind the dialog (`z-50`)                  | `z-50` on the menu                       |
+
+### Scope changes
+
+- MVP freeze after calendar week 46.
+- Moved to future development: admin statistics, recently added patients,
+  trends for vital signs, a separate test database, one constant for the time
+  zone and server-side search in the patient select (plan #38–#42, #45).
+
+### What I would do differently
+
+- Test every page on a phone and a tablet directly after the redesign, instead
+  of in the last week before the freeze.
+
+### Next
+
+- Collect the usability test results, strengthen the tests and write the
+  report.
+
+## Week 15–16 – Usability test and backend tests
+
+**Period:** 16 November – 6 December 2026 (calendar weeks 47–49)
+
+### Summary
+
+After the freeze, the work was about checking the MVP. The usability test ran
+until 1 December with good results, and the backend tests got better coverage
+of appointment conflicts and became deterministic.
+
+### Entry 1: Backend tests
+
+**What I did**
+
+- Added tests for the conflict check when an appointment is created, edited
+  and cancelled.
+- Made the backend tests deterministic: test files run one at a time, the time
+  zone is fixed, and the conflict tests clean up after themselves.
+- Reset mocks and environment variables after every test.
+
+**What I learned**
+
+- Test files that share one database can affect each other when they run in
+  parallel. Running them one at a time removes that source of random failures.
+
+### Entry 2: Usability test
+
+**What I did**
+
+- Ran the test as a web form from 11 November to 1 December 2026, with 9
+  participants.
+- Result: a SUS score of 92 and an average Single Ease Question (SEQ) score of
+  6.8 out of 7. See `docs/usability-test.md`.
+
+**What I learned**
+
+- The participants rated the core workflow as easy, but with only 9
+  participants the result is an indication and not proof.
+
+### Problems and solutions
+
+| Problem                                    | Cause                                                | Solution                                                       |
+| ------------------------------------------ | ---------------------------------------------------- | -------------------------------------------------------------- |
+| Backend tests could give different results | Parallel files shared one database; time zone varied | One file at a time, fixed `TZ`, tests that clean up after them |
+
+### Scope changes
+
+- None. The MVP was frozen.
+
+### What I would do differently
+
+- Make the tests independent of each other from the start, instead of after
+  the freeze.
+
+### Next
+
+- Final fixes, the report and the presentation.
+
+## Week 17 – Final fixes, report and presentation
+
+**Period:** 7–18 December 2026 (calendar weeks 50–51)
+
+### Summary
+
+The project was finished. Two layout problems were fixed, the report was
+submitted on 18 December, and the presentation was held in week 51. The app
+stays available as a public demo on Render and Neon in the EU (Frankfurt).
+
+### Entry 1: Final UI fixes
+
+**What I did**
+
+- Aligned the vital sign inputs when a label wraps onto two lines. The first
+  fix aligned the fields to the bottom, but then an error message below one
+  field lifted its input. The final solution uses CSS subgrid with separate
+  rows for label, input and error.
+- Kept the status column visible in the patient's appointment history at a
+  window width of 1280 px, where the table overflowed.
+
+**What I learned**
+
+- With subgrid, separate fields can share the same rows, so a long label or an
+  error message does not move the neighbouring inputs.
+
+### Entry 2: Delivery
+
+**What I did**
+
+- Submitted the report on 18 December 2026 and held the presentation in week 51.
+- Updated the README with screenshots and the final status, and cleaned up the
+  documentation.
+
+### Problems and solutions
+
+| Problem                                            | Cause                                               | Solution                                         |
+| -------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------ |
+| Vital sign inputs were not level at 1280 px        | The label "Respiratory rate" wrapped onto two lines | CSS subgrid with rows for label, input and error |
+| The status column was cut off in the history table | The table was wider than its box at 1280 px         | Tighter column gaps, and text cells may wrap     |
+
+### Scope changes
+
+- None. Only fixes and documentation after the freeze.
+
+### What I would do differently
+
+- Check every page at 1280 px as a fixed step, since several layout bugs
+  showed up at exactly that width.
+
+### Next
+
+- The project is finished. Ideas for further development are in
+  `docs/future-roadmap.md`.

@@ -105,10 +105,10 @@ less to show technically in the report.
 
 ---
 
-## 8. JWT storage location — to be decided in week 5
+## 8. JWT stored in `localStorage` (details in #13)
 
-**Status:** Open. Will compare `localStorage` vs an httpOnly cookie before
-implementing authentication.
+**Status:** Decided in week 5. `localStorage` was compared with an httpOnly
+cookie and chosen for the MVP; see #13 for the reasons and the trade-off.
 
 ## 9. TypeScript 7.0 incompatible with typescript-eslint
 
@@ -265,7 +265,7 @@ must never hold real patient data. This is listed under limitations in the
 report. The earlier test gap ("doctor B cannot read doctor A's note") was
 closed in week 10 with the extended seed data.
 
-## 18. Sharing notes between doctors (planned) versus a patient login (out of scope)
+## 18. Sharing notes between doctors (built, see #38) versus a patient login (out of scope)
 
 **Decision:** Two ideas for sharing documentation were assessed in week 10.
 
@@ -286,7 +286,7 @@ closed in week 10 with the extended seed data.
   and access logging. It is only valuable if it is finished, and a finished,
   well-structured MVP is more important than many half-finished features.
 
-**Planned design for A (not built yet):**
+**Planned design for A (built in week 12; the final design is in #38):**
 
 - New table `NoteShare` (`noteId`, `doctorId`, `grantedByDoctorId`,
   `createdAt`), unique on `(noteId, doctorId)`. Sharing is per note, not
@@ -517,8 +517,8 @@ database was also considered; rejected for now because the existing seed is
 already designed for these cases (Anna with notes from Erik and Sara).
 
 **Known limitation:** The permission suite needs a seeded database
-(`npx prisma db seed`). Mutating tests (create note, conflict) are still
-manual or not yet automated.
+(`npx prisma db seed`). Appointment conflicts are tested
+automatically since November 2026.
 
 ---
 
@@ -557,9 +557,8 @@ explain in one component.
 pushes content down and grows with every admin item) and a headless UI
 library (more than the MVP needs).
 
-**Known limitation:** `Modal` does not trap focus yet. Both should share a
-`useFocusTrap` hook in week 13; the hook needs a wider selector than the
-drawer (form fields, skip disabled elements).
+**Update:** `Modal` did not trap focus when this was written. Both now share
+the `useFocusTrap` hook (decision #49).
 
 ## 31. Layout children must be allowed to shrink
 
@@ -1222,7 +1221,7 @@ why.
 in a large clinic with separate roles, but it leaves a one-doctor clinic
 without a way to fix a mistake.
 
-**Known limitation:** The status history cannot be read in the app yet.
+**Known limitation:** The status history cannot be read in the app.
 
 ## 67. One status menu on the dashboard and in the calendar
 

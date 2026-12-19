@@ -1,6 +1,6 @@
 # Future roadmap – Puls
 
-**Status:** Draft, written during the degree project (October 2026). Nothing in
+**Status:** Written during the degree project (October 2026). Nothing in
 this document is part of the MVP. It describes how Puls could grow from a
 prototype into a system for real clinics, and is the basis for the "Future
 development" section of the report.

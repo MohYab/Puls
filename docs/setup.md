@@ -17,6 +17,8 @@ differ.
 - **PostgreSQL:** Linux via the package manager (then start the service, e.g.
   `sudo systemctl enable --now postgresql`), macOS via Postgres.app or
   Homebrew, Windows via the installer from postgresql.org.
+- **Tests:** Vitest 5 needs Node 22.12 or newer, so use Node 22 LTS to run
+  `npm test`. CI also runs on Node 22.
 
 ## 2. Clone the repository
 
@@ -29,9 +31,10 @@ cd Puls
 
 Open psql as the PostgreSQL superuser:
 
-````bash
+```bash
 sudo -u postgres psql      # Linux
 psql postgres              # macOS
+```
 
 Then run (choose your own password):
 
@@ -39,7 +42,7 @@ Then run (choose your own password):
 CREATE USER puls_user WITH PASSWORD 'change-me' CREATEDB;
 CREATE DATABASE puls_dev OWNER puls_user;
 \q
-````
+```
 
 - `CREATEDB` is needed because `prisma migrate dev` creates a temporary
   "shadow database".
@@ -60,6 +63,7 @@ Edit `backend/.env`:
 DATABASE_URL="postgresql://puls_user:change-me@localhost:5432/puls_dev?schema=public"
 JWT_SECRET="<a long random string>"
 PORT=3001
+TZ=Europe/Stockholm
 ```
 
 Generate a secret with `openssl rand -base64 32`.

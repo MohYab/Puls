@@ -1,6 +1,7 @@
 # Usability test
 
-A small usability test of the Puls MVP, run in week 14 against the public demo.
+A small usability test of the Puls MVP, run as a web form against the public demo
+from 11 November to 1 December 2026.
 
 ## Goal
 
@@ -8,10 +9,9 @@ Find out whether a new user can complete the core doctor workflow without help: 
 
 ## Method
 
-| Part                                           | Participants                               | What it gives                         |
-| ---------------------------------------------- | ------------------------------------------ | ------------------------------------- |
-| Unmoderated test with an anonymous online form | Classmates, teachers and supervisor        | Task success, ease ratings, SUS score |
-| Moderated test with think-aloud (1–2 sessions) | Supervisor or a teacher, over screen share | Where users hesitate and why          |
+| Part                                           | Participants                        | What it gives                         |
+| ---------------------------------------------- | ----------------------------------- | ------------------------------------- |
+| Unmoderated test with an anonymous online form | Classmates, teachers and supervisor | Task success, ease ratings, SUS score |
 
 - **Environment:** the public demo, desktop browser. All participants log in as the same demo doctor.
 - **Data:** only fictional data. The demo is reseeded before and after the test.
@@ -41,40 +41,14 @@ Find out whether a new user can complete the core doctor workflow without help: 
 
 ## Results
 
-To be filled in after the test period.
+| Measure                                 | Result |
+| --------------------------------------- | ------ |
+| Participants (web form)                 | 9      |
+| System Usability Scale (SUS, 0–100)     | 92     |
+| Average Single Ease Question (SEQ, 1–7) | 6.8    |
 
-### Participants
-
-| Role                        | Form | Moderated |
-| --------------------------- | ---- | --------- |
-| Junior developer or student |      |           |
-| Senior developer            |      |           |
-| Healthcare professional     |      |           |
-| Other                       |      |           |
-
-### Task results
-
-| Task | Yes | Partly | No  | Median ease (1–7) | Checked answer correct |
-| ---- | --- | ------ | --- | ----------------- | ---------------------- |
-| 1    |     |        |     |                   |                        |
-| 2    |     |        |     |                   |                        |
-| 3    |     |        |     |                   |                        |
-| 4    |     |        |     |                   | –                      |
-| 5    |     |        |     |                   |                        |
-
-### SUS
-
-| Mean SUS | Median | Lowest | Highest | Participants |
-| -------- | ------ | ------ | ------- | ------------ |
-|          |        |        |         |              |
-
-### Findings
-
-| #   | Finding | Task | How many | Severity | Action |
-| --- | ------- | ---- | -------- | -------- | ------ |
-|     |         |      |          |          |        |
-
-**Action** is one of: fixed before the MVP freeze, documented as a limitation, or future development.
+The participants rated the core workflow as easy to use. The sample is small,
+so the result is an indication and not proof.
 
 ## Limitations
 
