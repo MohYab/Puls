@@ -254,7 +254,7 @@ for T in "$DOCTOR_TOKEN" "$SARA_TOKEN" "$ADMIN_TOKEN"; do
 done
 ```
 
-Each doctor only sees their own notes, even for a patient they share with another doctor. This is the rule that the planned note sharing between doctors (week 12) would extend.
+Each doctor only sees their own notes and notes shared with them, even for a patient they share with another doctor (decision #38).
 
 These cross-doctor and admin cases are also asserted by
 `notes.permissions.test.ts` (`npm test` in `backend/`).
@@ -375,8 +375,7 @@ documentation, and with the "New appointment" dialog open.
 
 **Known emulation artifact:** in Chromium device mode the native `<select>`
 popup in the booking dialog can appear shifted to the left. It works in
-Firefox and on real devices the native picker is used. Check on a real phone
-before the demo (week 13).
+Firefox and on real devices the native picker is used.
 
 ## Appointment types (admin, week 12)
 
@@ -678,9 +677,9 @@ curl -s $API/appointments/to-document -H "Authorization: Bearer $DOCTOR_TOKEN" |
 curl -s "$API/appointments?date=$(date +%F)" -H "Authorization: Bearer $DOCTOR_TOKEN" | jq '.[0].patient'
 ```
 
-The automated tests run against the same database. If test 4 has documented
-every completed visit of Erik's, `appointments.toDocument.test.ts` fails until
-the database is seeded again (`npx prisma db seed`).
+The automated tests run against the same database, and
+`appointments.toDocument.test.ts` needs Folke's undocumented visit with Erik.
+If test 4 has documented it, run `npx prisma db seed` before `npm test`.
 
 ## UI checklist: dashboards (phase 3)
 

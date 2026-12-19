@@ -1,6 +1,6 @@
 # ER diagram – Puls
 
-Reflects `backend/prisma/schema.prisma` as of week 12.
+Reflects `backend/prisma/schema.prisma` in the finished MVP.
 
 ```mermaid
 erDiagram
@@ -76,7 +76,7 @@ erDiagram
         string patientId FK
         string doctorId FK "author"
         string templateId FK "optional"
-        json content
+        json content "text fields and optional vitals"
         datetime createdAt
         datetime updatedAt
     }
@@ -97,7 +97,8 @@ erDiagram
         datetime createdAt
         datetime revokedAt "null = active"
     }
-        APPOINTMENT_STATUS_CHANGE {
+
+    APPOINTMENT_STATUS_CHANGE {
         string id PK
         string appointmentId FK
         string fromStatus
@@ -106,7 +107,8 @@ erDiagram
         string reason "required for admin corrections"
         datetime createdAt
     }
-        CLINIC_SETTINGS {
+
+    CLINIC_SETTINGS {
         int id PK "always 1"
         string name
         string addressLine "optional"
@@ -129,6 +131,9 @@ erDiagram
   changed afterwards.
 - `CLINICAL_NOTE.content` and `DOCUMENTATION_TEMPLATE.templateContent` are
   stored as JSON rather than separate tables, to keep templates simple.
+  Measurements (vital signs) are stored in `content.vitals`, so they have no
+  table of their own (decision #64).
+- `CLINIC_SETTINGS` has one row and no relations.
 - `APPOINTMENT.status` is an enum: SCHEDULED, CONFIRMED, COMPLETED, CANCELLED,
   NO_SHOW.
 - Nothing that carries history is deleted:

@@ -41,10 +41,9 @@ Example for `POST /api/appointments`:
 ```
 routes/appointments.ts
   → authenticate
-  → authorize("DOCTOR", "ADMIN")
   → validate(createAppointmentSchema)
-  → appointmentController.create
-      → appointmentService.create
+  → createAppointmentHandler (controller)
+      → createAppointment (service)
           → checks for time conflicts
           → prisma.appointment.create(...)
 ```
@@ -55,14 +54,19 @@ routes/appointments.ts
 /frontend
   src/
     components/     Reusable, domain-agnostic UI (Button, Card, Modal...)
-    features/        One folder per domain (auth, appointments, calendar, patients, documentation, dashboard)
+    features/        One folder per domain with its components, hooks and API calls (account, appointments,
+                     appointmentTypes, auth, calendar, clinic, dashboard, doctors, documentationTemplates,
+                     notes, patients)
     layouts/         AppLayout, AuthLayout, Sidebar, navItems (role filter), MobileNavDrawer
     pages/           Route-level components
-    hooks/           Shared hooks (e.g. useAuth)
-    services/        API client functions (fetch wrappers)
-    schemas/         Zod schemas (shared with form validation)
+    hooks/           Shared hooks (e.g. useFocusTrap, useDebouncedValue)
+    services/        apiClient (fetch wrapper) and authEvents (expired session)
+    schemas/         Zod schemas for form validation
     types/           Shared TypeScript types
-    utils/           Date formatting, etc.
+    utils/           Date formatting, status rules, etc.
+    config/          Constants (opening hours, vital sign limits, demo mode)
+    assets/          Static images
+    test/            Test setup, fixtures and render helper (tests sit next to the code)
 
 /backend
   src/
@@ -74,10 +78,18 @@ routes/appointments.ts
     middleware/       authenticate, authorize, validate, errorHandler
     validators/       Zod schemas for request bodies
     types/            Shared TypeScript types
-    utils/            Helpers (e.g. date/time conflict check)
+    utils/            Helpers (status rules, opening hours, time zone, errors, demo mode, Prisma client)
+    generated/        Prisma client (generated, not in Git)
     test/             HTTP-level tests (Vitest + Supertest) and shared helpers
-  prisma/             schema.prisma, migrations, seed.ts
+  prisma/             schema.prisma, migrations, seed.ts, usability-seed.ts
 ```
+
+### createApp()
+
+`createApp()` sets up the app in this order: `trust proxy` (production only),
+`helmet`, CORS (`CORS_ORIGIN`), JSON parsing, `GET /api/health`, the rate limit
+on `/api/auth/login` (off in tests), the routers under `/api`, and last
+`errorHandler`.
 
 ## Cross-cutting decisions
 

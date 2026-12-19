@@ -1,7 +1,11 @@
 # API reference – Puls
 
 Base URL: `/api`
-All endpoints except `/auth/login` require `Authorization: Bearer <token>`.
+All endpoints except `POST /auth/login`, `GET /clinic` and `GET /health` require
+`Authorization: Bearer <token>`.
+
+`GET /health` answers `{ "status": "ok" }` and is used as the health check on
+Render.
 
 ## Error format
 
@@ -166,7 +170,7 @@ characters) is required. Safeguards:
   `APPOINTMENT_CONFLICT`).
 
 Every status change is saved in the appointment's status history (from, to,
-who, when, reason). There is no endpoint to read the history yet. An
+who, when, reason). There is no endpoint to read the history. An
 appointment with a final status cannot be edited (409 `APPOINTMENT_LOCKED`);
 only its status can change.
 
@@ -177,15 +181,15 @@ scheduled, completed before the start), 409 `APPOINTMENT_CONFLICT`.
 
 ## Patients
 
-| Method | Path                               | Role   | Notes                                                                                                                                                                                          |
-| ------ | ---------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | /patients?search=&includeInactive= | any    | Active patients by default; `includeInactive=true` also returns inactive ones. `search` must match a first or last name, a birth year (`1985`) or a date of birth (`1985-03-12`);Swedish order |
-| POST   | /patients                          | any    | Create. 201; 409 `PATIENT_EXISTS`                                                                                                                                                              |
-| GET    | /patients/:id                      | any    | Also returns inactive patients                                                                                                                                                                 |
-| PUT    | /patients/:id                      | any    | Replace all fields. 200; 409 `PATIENT_EXISTS`                                                                                                                                                  |
-| PATCH  | /patients/:id/status               | ADMIN  | Deactivate or reactivate (see below)                                                                                                                                                           |
-| GET    | /patients/:id/appointments         | any    | Doctor sees own appointments with the patient and gets `hasNote`; admin sees all, without note information                                                                                     |
-| GET    | /patients/:id/notes                | DOCTOR | Own notes and notes shared with the doctor, newest visit first                                                                                                                                 |
+| Method | Path                               | Role   | Notes                                                                                                                                                                                           |
+| ------ | ---------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | /patients?search=&includeInactive= | any    | Active patients by default; `includeInactive=true` also returns inactive ones. `search` must match a first or last name, a birth year (`1985`) or a date of birth (`1985-03-12`). Swedish order |
+| POST   | /patients                          | any    | Create. 201; 409 `PATIENT_EXISTS`                                                                                                                                                               |
+| GET    | /patients/:id                      | any    | Also returns inactive patients                                                                                                                                                                  |
+| PUT    | /patients/:id                      | any    | Replace all fields. 200; 409 `PATIENT_EXISTS`                                                                                                                                                   |
+| PATCH  | /patients/:id/status               | ADMIN  | Deactivate or reactivate (see below)                                                                                                                                                            |
+| GET    | /patients/:id/appointments         | any    | Doctor sees own appointments with the patient and gets `hasNote`; admin sees all, without note information                                                                                      |
+| GET    | /patients/:id/notes                | DOCTOR | Own notes and notes shared with the doctor, newest visit first                                                                                                                                  |
 
 Body for POST and PUT:
 
@@ -268,16 +272,31 @@ Doctors only: admins always get 403.
 Recipients of a shared note read it through `GET /patients/:id/notes`, not
 through the appointment, which belongs to another doctor.
 
-Body for POST and PUT (validated with Zod, missing fields default to `""`, at least one field must be non-empty, max 5000 characters per field):
+Body for POST and PUT (validated with Zod, missing fields default to `""`, at least one field or vital sign is required, max 5000 characters per field):
 
 ```json
 {
   "reasonForVisit": "Annual check-up",
   "observation": "Blood pressure normal.",
   "assessment": "Good general health.",
-  "plan": "Follow up in 12 months."
+  "plan": "Follow up in 12 months.",
+  "vitals": { "systolic": 138, "diastolic": 86, "heartRate": 72 }
 }
 ```
+
+`vitals` is optional, and so is every value in it (decision #64). Blood pressure
+needs both values, and systolic must be higher than diastolic.
+
+| Field              | Unit | Allowed              |
+| ------------------ | ---- | -------------------- |
+| `systolic`         | mmHg | 50–260               |
+| `diastolic`        | mmHg | 30–160               |
+| `heartRate`        | /min | 20–250               |
+| `temperature`      | °C   | 30–45, one decimal   |
+| `oxygenSaturation` | %    | 50–100               |
+| `respiratoryRate`  | /min | 4–60                 |
+| `weight`           | kg   | 0.5–400, one decimal |
+| `height`           | cm   | 30–250               |
 
 Response (GET, POST, PUT): the note with `id`, `appointmentId`, `patientId`, `doctorId`, `templateId`, `content`, `createdAt`, `updatedAt`, `appointment: { startTime, appointmentType: { name } }` and the author's name `doctor: { user: { name } }`.
 
@@ -298,7 +317,7 @@ Response (GET, POST, PUT): the note with `id`, `appointmentId`, `patientId`, `do
 
 `sections` lists the note fields (keys of `content`) that the template uses. The labels belong to the frontend.
 
-The template is chosen when a note is created: `POST /appointments/:id/notes` takes an optional `templateId` next to the four fields (400 `VALIDATION_ERROR` if it does not exist). It cannot be changed afterwards, and a `templateId` sent to `PUT /notes/:id` is ignored. Notes without a template (`templateId: null`) show all four fields.
+The template is chosen when a note is created: `POST /appointments/:id/notes` takes an optional `templateId` next to the note fields (400 `VALIDATION_ERROR` if it does not exist). It cannot be changed afterwards, and a `templateId` sent to `PUT /notes/:id` is ignored. Notes without a template (`templateId: null`) show all four fields.
 
 Known limitation: the API only checks that the template exists, not that `content` follows it. The frontend shows only the fields of the template.
 

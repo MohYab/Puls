@@ -1,3 +1,5 @@
+> Archived: this plan was completed in week 46. Kept as history.
+
 # Plan v.43–v.46 – Puls
 
 Plan for the time between week 12 and the MVP freeze. About three weeks ahead of the original

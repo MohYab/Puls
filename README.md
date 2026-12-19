@@ -8,7 +8,7 @@ Built as a degree project during an internship (autumn 2026).
 > ⚠️ **Prototype.** This project uses test data only. It is not approved for
 > real healthcare use and must never contain real patient information.
 
-<img width="900" alt="Dashboard for a doctor" src="https://github.com/user-attachments/assets/11ec5932-059b-4b86-82ad-2e73329fc7b0" />
+<img width="900" alt="Dashboard for a doctor" src="docs/screenshots/final/01-dashboard-doctor.png" />
 
 ## Live demo
 
@@ -88,9 +88,11 @@ Known limitations and possible next steps are listed in the
 
 ## Screenshots
 
-| Patient page                                                                                                     | Calendar, week view (admin)                                                                                                         |
-| ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| <img alt="Patient page" src="https://github.com/user-attachments/assets/eaec9eb8-3be8-4d5b-b127-0e2ff006154a" /> | <img alt="Calendar week view for an admin" src="https://github.com/user-attachments/assets/351fc130-5f66-4c2c-9ba2-13d906d57034" /> |
+|                                                                                                                                                                          |                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img alt="Calendar, day view with the details panel" src="docs/screenshots/final/02-calendar-day.png" /><br />Calendar, day view with the details panel                  | <img alt="Patient page with measurements, history and notes" src="docs/screenshots/final/03-patient-page.png" /><br />Patient page with measurements, history and notes |
+| <img alt="Visit documentation with template and vital signs" src="docs/screenshots/final/04-documentation.png" /><br />Visit documentation with template and vital signs | <img alt="Calendar, week view for one doctor (admin)" src="docs/screenshots/final/05-calendar-admin-week.png" /><br />Calendar, week view for one doctor (admin)        |
+| <img alt="Appointment types (admin)" src="docs/screenshots/final/06-appointment-types.png" /><br />Appointment types (admin)                                             |                                                                                                                                                                         |
 
 ## Tech stack
 
