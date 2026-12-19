@@ -3,63 +3,69 @@
 [![CI](https://github.com/MohYab/Puls/actions/workflows/ci.yml/badge.svg)](https://github.com/MohYab/Puls/actions/workflows/ci.yml)
 
 Web-based MVP for appointment booking and digital documentation in healthcare.
-Built as a degree project during an internship.
+Built as a degree project during an internship (autumn 2026).
 
 > ⚠️ **Prototype.** This project uses test data only. It is not approved for
 > real healthcare use and must never contain real patient information.
+
+<img width="900" alt="Dashboard for a doctor" src="https://github.com/user-attachments/assets/11ec5932-059b-4b86-82ad-2e73329fc7b0" />
 
 ## Live demo
 
 **[puls-web.onrender.com](https://puls-web.onrender.com)**: log in with one of
 the [test accounts](#test-login), for example `erik@puls.test` / `password123`.
 
-- Hosted on Render and Neon in the EU (Frankfurt). After about 15 minutes without visitors the API sleeps, so the first login can take 30–60 seconds.
+- Hosted on Render and Neon in the EU (Frankfurt). After about 15 minutes
+  without visitors the API sleeps, so the first login can take 30–60 seconds.
 - Public demo mode: password changes, email changes and deactivating users are
   turned off, so visitors cannot lock each other out. Everything else can be
-  tried, and the data is reset before demos.
+  tried.
 - Never enter real personal data.
 
 ## Status
 
-Weeks 1–13 of 17 are done, ahead of the original plan. The redesign is
-finished and the app is deployed as a public demo. The MVP works end to
-end: a doctor can log in, see the dashboard and calendar, book, edit and
-cancel appointments, mark what happened at a visit, search patients, view a
-patient's history, and write, edit, read and share visit notes using
-documentation templates. Admins manage appointment types and the schedule,
-and can correct an appointment's status, but have no access to clinical notes.
+**Complete.** The degree project was delivered in December 2026 and the MVP
+is frozen. All 20 user stories are done, and the app is tested, deployed as a
+public demo and documented.
 
-Current work: polish, screenshots and a usability test before the MVP freeze
-(calendar week 46).
-See [docs/plan-v43-v46.md](docs/plan-v43-v46.md).
+The MVP works end to end: a doctor can log in, see the dashboard and calendar,
+book, edit and cancel appointments, mark what happened at a visit, search
+patients, view a patient's history, and write, edit, read and share visit
+notes using documentation templates. Admins manage doctors, appointment types
+and the schedule, and can correct an appointment's status, but have no access
+to clinical notes.
 
-### What works
+Known limitations and possible next steps are listed in the
+[project brief](docs/project-brief.md) and the
+[future roadmap](docs/future-roadmap.md).
+
+## Features
 
 **Booking and calendar**
 
 - Dashboards: doctors see the next patient, today's schedule and visits to
   document; admins see which doctors work today
-- Calendar day and week view with a details panel, booking, editing and cancelling, conflict checking
-  and opening hours (07:00–17:00)
-- Appointment status: confirm, completed, no-show and cancelled, with
+- Calendar day and week view with a details panel, booking, editing and
+  cancelling, conflict checking and opening hours (07:00–17:00)
+- Appointment status: confirmed, completed, no-show and cancelled, with
   confirmation before a final status
-- Admins can correct a final status with a reason; every status change is
-  kept in a history
+- A final status can be corrected with a reason; every status change is kept
+  in a history
 - Admin calendar shows one doctor at a time
 
 **Patients and documentation**
 
-- Patient list with search by name, birth year or date of birth in Swedish alphabetical order, patient page
-  and appointment history
+- Patient list with search by name, birth year or date of birth, sorted in
+  Swedish alphabetical order; patient page and appointment history
+- Quick search for patients in the header (Ctrl+K / ⌘K)
 - Visit documentation with structured fields and templates (General
   consultation, Follow-up visit, Annual check-up, Vaccination), and previous
   notes per patient (doctors only)
+- Vital signs in visit notes, and the latest measurements on the patient page
 - Doctors can share a note read-only with a colleague and revoke it
   (simulated patient consent, history kept)
 - Doctors and admins register and edit patients; admins deactivate patients
   (records are kept, future appointments are cancelled)
-- Quick search for patients in the dashboard header (Ctrl+K / ⌘K)
-- Vital signs in visit notes, and the latest measurements on the patient page
 
 **Administration**
 
@@ -72,25 +78,30 @@ See [docs/plan-v43-v46.md](docs/plan-v43-v46.md).
 
 - Login with JWT and role-based access (Doctor, Admin); automatic logout when
   the session expires, and cached data is cleared on logout
+- Deactivated users are locked out immediately, even with a valid session
 - Rate limit on failed logins, secure HTTP headers, and the same error for an
   unknown email and a wrong password
 - Consistent loading, empty and error states, keyboard-accessible dialogs and
   an error boundary
 - Responsive layout from 375 px with a mobile menu
-- Automated backend and frontend tests, run on every push (CI)
-- "My account" for every user: name, work phone, specialization and password
-- Deactivated users are locked out immediately, even with a valid session
+- 287 automated backend and frontend tests, run on every push (CI)
+
+## Screenshots
+
+| Patient page                                                                                                     | Calendar, week view (admin)                                                                                                         |
+| ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| <img alt="Patient page" src="https://github.com/user-attachments/assets/eaec9eb8-3be8-4d5b-b127-0e2ff006154a" /> | <img alt="Calendar week view for an admin" src="https://github.com/user-attachments/assets/351fc130-5f66-4c2c-9ba2-13d906d57034" /> |
 
 ## Tech stack
 
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS v4, React Router,
-  TanStack Query, React Hook Form, Zod
+  TanStack Query, React Hook Form, Zod, Headless UI
 - **Backend:** Node.js, Express 5, TypeScript, REST API, helmet,
   express-rate-limit
 - **Database:** PostgreSQL with Prisma ORM 7
 - **Auth:** JWT with role-based access (Doctor, Admin)
 - **Tests:** Vitest, Supertest (backend), React Testing Library (frontend)
-- **CI:** GitHub Actions
+- **CI and hosting:** GitHub Actions, Render, Neon
 
 ## Getting started
 
@@ -181,36 +192,36 @@ frontend on GitHub Actions. The backend job starts a PostgreSQL container,
 applies the migrations and seeds it, in the same way as `docs/setup.md`.
 
 See [docs/manual-testing.md](docs/manual-testing.md) for curl commands and UI
-checklists for the cases that are not automated.
+checklists for the cases that are not automated, and
+[docs/usability-test.md](docs/usability-test.md) for the usability test.
 
 ## Documentation
 
+**Planning and design**
+
 - [Project brief](docs/project-brief.md) – including changes since week 1
-- [Plan v.43–v.46](docs/plan-v43-v46.md) – current work until the MVP freeze
 - [Backlog](docs/backlog.md)
 - [Acceptance criteria](docs/acceptance-criteria.md)
 - [User flows](docs/user-flows.md)
 - [Wireframes](docs/wireframes/README.md)
-- [ER diagram](docs/er-diagram.md)
+- [Design direction](docs/design-direction.md)
+
+**Technical**
+
 - [Architecture](docs/architecture.md)
+- [ER diagram](docs/er-diagram.md)
 - [API reference](docs/api.md)
 - [Technical decisions](docs/decisions.md)
 - [Setup on a new computer](docs/setup.md)
 - [Deployment](docs/setup.md#deployment)
+
+**Testing and process**
+
 - [Manual testing](docs/manual-testing.md)
+- [Usability test](docs/usability-test.md)
 - [Project log](docs/project-log.md)
-
-## Screenshots
-**dashboard-doctor**
-<img width="2560" height="1600" alt="01-dashboard-doctor" src="https://github.com/user-attachments/assets/11ec5932-059b-4b86-82ad-2e73329fc7b0" />
-
-**patient-page**
-<img width="2560" height="1600" alt="03-patient-page" src="https://github.com/user-attachments/assets/eaec9eb8-3be8-4d5b-b127-0e2ff006154a" />
-
-**calendar-admin-week**
-<img width="2560" height="1600" alt="05-calendar-admin-week" src="https://github.com/user-attachments/assets/351fc130-5f66-4c2c-9ba2-13d906d57034" />
-
+- [Future roadmap](docs/future-roadmap.md)
 
 ## Author
 
-Mohammed Yabrag
+Mohammed Yabrag – Frontend Developer, degree project 2026
